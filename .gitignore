@@ -1,0 +1,31 @@
+# --- OMNeT++ / INET Specific ---
+out/
+results/
+tmp/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+.oppbuildstatus
+.oppbuildspec
+Makefile
+
+# --- IDE Specific (Eclipse/OMNeT++ IDE) ---
+.project
+.cproject
+.settings/
+
+# --- Project Specific Irrelevant Files ---
+*.pdf
+*.py
+project_text.txt
+MEMBER*_FULL_ACTION_PLAN.md
+MEMBER*_CODE_AND_REPORT_LOG.txt
+MEMBER*_SETUP_GUIDE.txt
+OMNET_BEGINNER_GUIDE_FROM_SCRATCH.txt
+
+# --- OS Specific ---
+Thumbs.db
+.DS_Store

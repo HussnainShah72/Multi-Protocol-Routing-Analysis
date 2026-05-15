@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <!-- Core to department backbone (/30) -->
+    <interface hosts="coreRouter" towards="seRouter" address="10.0.1.1" netmask="255.255.255.252"/>
+    <interface hosts="seRouter" towards="coreRouter" address="10.0.1.2" netmask="255.255.255.252"/>
+
+    <interface hosts="coreRouter" towards="eeRouter" address="10.0.2.1" netmask="255.255.255.252"/>
+    <interface hosts="eeRouter" towards="coreRouter" address="10.0.2.2" netmask="255.255.255.252"/>
+
+    <interface hosts="coreRouter" towards="bbaRouter" address="10.0.3.1" netmask="255.255.255.252"/>
+    <interface hosts="bbaRouter" towards="coreRouter" address="10.0.3.2" netmask="255.255.255.252"/>
+
+    <interface hosts="coreRouter" towards="adminRouter" address="10.0.4.1" netmask="255.255.255.252"/>
+    <interface hosts="adminRouter" towards="coreRouter" address="10.0.4.2" netmask="255.255.255.252"/>
+
+    <!-- Core to servers (/30); app server .2 is traffic destination -->
+    <interface hosts="coreRouter" towards="dnsServer" address="10.0.10.1" netmask="255.255.255.252"/>
+    <interface hosts="dnsServer" towards="coreRouter" address="10.0.10.2" netmask="255.255.255.252"/>
+
+    <interface hosts="coreRouter" towards="appServer" address="10.0.11.1" netmask="255.255.255.252"/>
+    <interface hosts="appServer" towards="coreRouter" address="10.0.11.2" netmask="255.255.255.252"/>
+
+    <!-- SE department access (/30 each) -->
+    <interface hosts="seRouter" towards="seHost[0]" address="10.10.0.1" netmask="255.255.255.252"/>
+    <interface hosts="seHost[0]" towards="seRouter" address="10.10.0.2" netmask="255.255.255.252"/>
+    <interface hosts="seRouter" towards="seHost[1]" address="10.10.1.1" netmask="255.255.255.252"/>
+    <interface hosts="seHost[1]" towards="seRouter" address="10.10.1.2" netmask="255.255.255.252"/>
+    <interface hosts="seRouter" towards="seHost[2]" address="10.10.2.1" netmask="255.255.255.252"/>
+    <interface hosts="seHost[2]" towards="seRouter" address="10.10.2.2" netmask="255.255.255.252"/>
+
+    <!-- EE -->
+    <interface hosts="eeRouter" towards="eeHost[0]" address="10.20.0.1" netmask="255.255.255.252"/>
+    <interface hosts="eeHost[0]" towards="eeRouter" address="10.20.0.2" netmask="255.255.255.252"/>
+    <interface hosts="eeRouter" towards="eeHost[1]" address="10.20.1.1" netmask="255.255.255.252"/>
+    <interface hosts="eeHost[1]" towards="eeRouter" address="10.20.1.2" netmask="255.255.255.252"/>
+    <interface hosts="eeRouter" towards="eeHost[2]" address="10.20.2.1" netmask="255.255.255.252"/>
+    <interface hosts="eeHost[2]" towards="eeRouter" address="10.20.2.2" netmask="255.255.255.252"/>
+
+    <!-- BBA -->
+    <interface hosts="bbaRouter" towards="bbaHost[0]" address="10.30.0.1" netmask="255.255.255.252"/>
+    <interface hosts="bbaHost[0]" towards="bbaRouter" address="10.30.0.2" netmask="255.255.255.252"/>
+    <interface hosts="bbaRouter" towards="bbaHost[1]" address="10.30.1.1" netmask="255.255.255.252"/>
+    <interface hosts="bbaHost[1]" towards="bbaRouter" address="10.30.1.2" netmask="255.255.255.252"/>
+    <interface hosts="bbaRouter" towards="bbaHost[2]" address="10.30.2.1" netmask="255.255.255.252"/>
+    <interface hosts="bbaHost[2]" towards="bbaRouter" address="10.30.2.2" netmask="255.255.255.252"/>
+
+    <!-- Admin -->
+    <interface hosts="adminRouter" towards="adminHost[0]" address="10.40.0.1" netmask="255.255.255.252"/>
+    <interface hosts="adminHost[0]" towards="adminRouter" address="10.40.0.2" netmask="255.255.255.252"/>
+    <interface hosts="adminRouter" towards="adminHost[1]" address="10.40.1.1" netmask="255.255.255.252"/>
+    <interface hosts="adminHost[1]" towards="adminRouter" address="10.40.1.2" netmask="255.255.255.252"/>
+    <interface hosts="adminRouter" towards="adminHost[2]" address="10.40.2.1" netmask="255.255.255.252"/>
+    <interface hosts="adminHost[2]" towards="adminRouter" address="10.40.2.2" netmask="255.255.255.252"/>
+
+    <!-- Static default routes from every end host & server to the attached router -->
+    <route hosts="seHost[0]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.10.0.1"/>
+    <route hosts="seHost[1]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.10.1.1"/>
+    <route hosts="seHost[2]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.10.2.1"/>
+
+    <route hosts="eeHost[0]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.20.0.1"/>
+    <route hosts="eeHost[1]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.20.1.1"/>
+    <route hosts="eeHost[2]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.20.2.1"/>
+
+    <route hosts="bbaHost[0]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.30.0.1"/>
+    <route hosts="bbaHost[1]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.30.1.1"/>
+    <route hosts="bbaHost[2]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.30.2.1"/>
+
+    <route hosts="adminHost[0]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.40.0.1"/>
+    <route hosts="adminHost[1]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.40.1.1"/>
+    <route hosts="adminHost[2]" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.40.2.1"/>
+
+    <route hosts="dnsServer" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.0.10.1"/>
+    <route hosts="appServer" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.0.11.1"/>
+</config>
